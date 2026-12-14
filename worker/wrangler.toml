@@ -1,0 +1,27 @@
+# CODSure (provisional name) - API, buyer confirm pages and merchant dashboard.
+name = "codsure"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/v1/*", "/c/*", "/api/*", "/webhooks/*", "/health"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "codsure"
+database_id = "00000000-0000-0000-0000-000000000000" # replace after `wrangler d1 create codsure`
+migrations_dir = "migrations"
+
+[triggers]
+crons = ["*/10 * * * *"]
+
+[vars]
+APP_URL = "http://localhost:8787"
+# Secrets (set with `wrangler secret put`, or .dev.vars locally):
+#   APP_SECRET       - signs buyer confirm links and dashboard sessions
+#   ENCRYPTION_KEY   - base64 32-byte key, encrypts store API secrets at rest
+#   BILLING_WEBHOOK_SECRET - payment provider webhook signing secret
