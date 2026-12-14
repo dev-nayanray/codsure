@@ -13,7 +13,7 @@ run_worker_first = ["/v1/*", "/c/*", "/api/*", "/webhooks/*", "/health"]
 [[d1_databases]]
 binding = "DB"
 database_name = "codsure"
-database_id = "00000000-0000-0000-0000-000000000000" # replace after `wrangler d1 create codsure`
+database_id = "dfa3ec8f-04a2-4182-a5fa-983eb1ee2a77" # replace after `wrangler d1 create codsure`
 migrations_dir = "migrations"
 
 [triggers]

@@ -5,17 +5,11 @@ The service can run on a free `workers.dev` address first; add a custom domain l
 
 ## 1. Database
 
-```
-cd worker
-npx wrangler login
-npx wrangler d1 create codsure
-```
+Already done (15 Dec 2026): the D1 database `codsure` exists in the Cloudflare account (APAC), its id is in
+`worker/wrangler.toml`, and the schema (`0001_init.sql`) is applied and recorded, so
+`npx wrangler d1 migrations apply codsure --remote` reports nothing to apply. Run that command after any new migration.
 
-Copy the `database_id` it prints into `worker/wrangler.toml` (replace the `0000…` placeholder), then:
-
-```
-npx wrangler d1 migrations apply codsure --remote
-```
+Sign in once on your computer: `cd worker && npx wrangler login`.
 
 ## 2. Secrets
 
