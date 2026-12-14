@@ -13,14 +13,14 @@ run_worker_first = ["/v1/*", "/c/*", "/api/*", "/webhooks/*", "/health"]
 [[d1_databases]]
 binding = "DB"
 database_name = "codsure"
-database_id = "dfa3ec8f-04a2-4182-a5fa-983eb1ee2a77" # replace after `wrangler d1 create codsure`
+database_id = "dfa3ec8f-04a2-4182-a5fa-983eb1ee2a77"
 migrations_dir = "migrations"
 
 [triggers]
 crons = ["*/10 * * * *"]
 
 [vars]
-APP_URL = "https://codsure.top"
+APP_URL = "" # empty: links use the address requests come in on. Set to "https://codsure.top" to force it.
 # Secrets (set with `wrangler secret put`, or .dev.vars locally):
 #   APP_SECRET       - signs buyer confirm links and dashboard sessions
 #   ENCRYPTION_KEY   - base64 32-byte key, encrypts store API secrets at rest

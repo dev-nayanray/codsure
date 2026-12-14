@@ -178,3 +178,18 @@ describe('dashboard API', () => {
     expect(me).toMatchObject({ plan: 'growth', usage: { orders_this_month: 2, limit: 5000 } });
   });
 });
+
+describe('service address', () => {
+  it('uses the address the request came in on when APP_URL is empty', async () => {
+    const cred = await signup();
+    const env = { ...testEnv, APP_URL: '' };
+    const res = await signed(cred, 'POST', '/v1/orders', sampleOrder({ wc_order_id: 'addr-1' }), {
+      base: 'https://codsure.demo.workers.dev',
+      env,
+    });
+    expect(res.status).toBe(200);
+    const r = (await res.json()) as { confirm_url: string };
+    expect(r.confirm_url.startsWith('https://codsure.demo.workers.dev/c/')).toBe(true);
+    expect(testEnv.APP_URL).toBe('https://codsure.test');
+  });
+});

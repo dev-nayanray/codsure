@@ -13,27 +13,31 @@ Sign in once on your computer: `cd worker && npx wrangler login`.
 
 ## 2. Secrets
 
-Generate three long random values (for example `openssl rand -base64 32`) and set them. Never reuse the ones in `.dev.vars`.
+Run this three times, once per secret, and paste each output when wrangler asks for the value:
 
 ```
+node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"
 npx wrangler secret put APP_SECRET
 npx wrangler secret put ENCRYPTION_KEY
 npx wrangler secret put BILLING_WEBHOOK_SECRET
 ```
 
-`ENCRYPTION_KEY` encrypts store API secrets; if it is lost, every store must rotate its key. Keep a copy somewhere safe.
+Save the `ENCRYPTION_KEY` value in your password manager. It encrypts each store's API secret; if it is lost,
+every store has to rotate its key. Never commit secrets or reuse the ones in `.dev.vars`.
 
-## 3. Build the dashboard and deploy
+## 3. Deploy
+
+The built dashboard is already in `worker/public/app`, so no build is needed unless you change it.
 
 ```
-cd ../dashboard && npm install && npm run build
-cd ../worker && npm install --legacy-peer-deps
+cd worker
+npm install --legacy-peer-deps
 npx wrangler deploy
 ```
 
-`APP_URL` in `wrangler.toml` is already `https://codsure.top`, so confirm links point there.
-Wrangler also prints a `workers.dev` address you can use for a first check:
-open `<address>/health` (should show `{"ok":true}`).
+Wrangler prints the address, for example `https://codsure.<your-subdomain>.workers.dev`. `APP_URL` is empty, so
+confirmation links use whatever address a store connects with: the workers.dev address now, codsure.top later.
+Check `<address>/health` (should show `{"ok":true}`), the home page and `<address>/app/`.
 
 ## 4. Connect codsure.top
 

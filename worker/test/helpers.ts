@@ -25,7 +25,7 @@ export async function signed(
   method: string,
   path: string,
   body?: unknown,
-  opts: { ts?: number; tamper?: boolean } = {},
+  opts: { ts?: number; tamper?: boolean; base?: string; env?: Env } = {},
 ) {
   const raw = body === undefined ? '' : JSON.stringify(body);
   const ts = String(opts.ts ?? Math.floor(Date.now() / 1000));
@@ -33,7 +33,7 @@ export async function signed(
   let sig = await signRequest(cred.api_secret, ts, nonce, method, path, raw);
   if (opts.tamper) sig = sig.replace(/^./, (c) => (c === 'a' ? 'b' : 'a'));
   return app.request(
-    path,
+    (opts.base ?? '') + path,
     {
       method,
       headers: {
@@ -45,7 +45,7 @@ export async function signed(
       },
       body: method === 'GET' ? undefined : raw,
     },
-    testEnv,
+    opts.env ?? testEnv,
   );
 }
 

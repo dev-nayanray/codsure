@@ -15,6 +15,12 @@ app.onError((err, c) => {
   return c.json({ error: 'internal_error' }, 500);
 });
 
+// With no APP_URL set, links use the address the request came in on (workers.dev now, codsure.top later).
+app.use('*', async (c, next) => {
+  if (!c.env.APP_URL) c.env = { ...c.env, APP_URL: new URL(c.req.url).origin };
+  await next();
+});
+
 app.get('/health', (c) => c.json({ ok: true, service: 'codsure' }));
 app.route('/v1', pluginApi);
 app.route('/c', buyer);
