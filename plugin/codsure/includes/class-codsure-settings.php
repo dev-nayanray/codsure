@@ -10,7 +10,7 @@ class CODSure_Settings {
 
 	public static function defaults() {
 		return array(
-			'api_url'       => '',
+			'api_url'       => 'https://codsure.top',
 			'api_key'       => '',
 			'api_secret'    => '',
 			'hide_cod'      => 'no',

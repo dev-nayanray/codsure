@@ -6,7 +6,7 @@ New COD orders are held as "Awaiting COD confirmation" until the buyer confirms
 a 0-100 risk score from the store's own history, and staff can see, confirm,
 cancel or mark refused orders from WooCommerce or from the dashboard.
 
-The name CODSure is a placeholder: check the domain and trademark before launch.
+Name: CODSure, launching on codsure.top. Public site pages live in `worker/public`; deploy steps are in `docs/DEPLOY.md`.
 
 ## Parts
 
@@ -35,7 +35,7 @@ Dashboard during development (hot reload, proxies `/api` to the worker):
 
 ```
 cd dashboard && npm install && npm run dev
-npm run build                     # writes to ../worker/public
+npm run build                     # writes to ../worker/public/app (dashboard at /app/)
 ```
 
 ## Tests
